@@ -1,0 +1,204 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css');
+
+.video-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8) saturate(120%) blur(0px);
+  pointer-events: none; /* Prevent blocking clicks */
+}
+
+.app-content {
+  position: relative;
+  z-index: 10;
+}
+/* ================================
+   Moving Gradient Backgrounds
+================================= 
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.moving-gradient {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+}
+
+.moving-gradient-admin {
+  background: linear-gradient(-45deg, #ff6b6b, #ffa726, #ffeb3b, #4caf50);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+.moving-gradient-inventory {
+  background: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+.moving-gradient-client {
+  background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+  background-size: 400% 400%;
+  animation: gradientMove 8s ease infinite;
+}*/
+
+/* ================================
+   Enhanced Liquid Glass Effect — iOS-like
+================================= */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(3px) saturate(180%);
+  -webkit-backdrop-filter: blur(3px) saturate(180%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 40%),
+    radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1), transparent 40%);
+  mix-blend-mode: overlay;
+  animation: glassShift 8s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1; /* <— ensures inputs, buttons, etc. stay clickable */
+}
+
+@keyframes glassShift {
+  0% { transform: translate(0%, 0%) rotate(0deg); }
+  50% { transform: translate(-4%, -6%) rotate(8deg); }
+  100% { transform: translate(5%, 5%) rotate(-8deg); }
+}
+
+/* Hover glow + depth */
+.liquid-glass:hover {
+  box-shadow:
+    0 6px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+    0 0 25px rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+}
+
+/* ================================
+   iPhone-like Card Style
+================================= */
+.iphone-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ================================
+   Buttons — Modern Gradient Style
+================================= */
+.btn-modern {
+  background: linear-gradient(145deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-modern:active {
+  transform: translateY(0);
+}
+
+/* ================================
+   Scrollbar Styling
+================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ================================
+   Floating & Pulse Animations
+================================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse-soft {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ================================
+   Global Smooth Transitions
+================================= */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.5; /* adjust transparency */
+  pointer-events: none;
+}
